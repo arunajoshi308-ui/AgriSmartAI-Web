@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A clear, welcoming website template for clinics and hospitals. Replace all sample details before publishing.">
+  <meta name="theme-color" content="#f7f8f4">
+  <title>Morrow Health — Clinic Website Template</title>
+  <style>
+    :root {
+      --ink: #18352f;
+      --muted: #5d716b;
+      --green: #22594b;
+      --green-dark: #16443a;
+      --mint: #e7f0e9;
+      --paper: #f7f8f4;
+      --white: #fff;
+      --peach: #f5e5d9;
+      --line: #dbe4dd;
+      --shadow: 0 24px 60px rgba(24,53,47,.12);
+      --serif: Georgia, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .demo-note { padding: 8px 20px; background: #173b33; color: #eff7ef; text-align: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+    .topline { border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .topline-inner, .nav-inner, .wrap { width: min(1160px, calc(100% - 44px)); margin: auto; }
+    .topline-inner { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(247,248,244,.93); border-bottom: 1px solid var(--line); backdrop-filter: blur(14px); }
+    .nav-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; font-size: 18px; font-weight: 750; letter-spacing: -.04em; }
+    .brand-mark { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: var(--green); color: #fff; }
+    .brand-mark svg { width: 21px; }
+    .nav-links { display: flex; align-items: center; gap: 27px; color: #526760; font-size: 13px; font-weight: 650; }
+    .nav-links a:hover { color: var(--green); }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 1px solid transparent; border-radius: 999px; background: var(--green); color: white; font-size: 13px; font-weight: 700; transition: .2s ease; }
+    .button:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .button-outline { border-color: #c5d3ca; background: transparent; color: var(--ink); }
+    .button-outline:hover { background: white; }
+    .menu-toggle { display: none; width: 42px; height: 42px; border: 1px solid var(--line); border-radius: 50%; background: white; color: var(--ink); }
+    .hero { padding: 70px 0 64px; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .eyebrow:before { content: ""; width: 23px; height: 1px; background: #78a08a; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 650px; margin: 18px 0; font-size: clamp(44px, 6.6vw, 78px); line-height: .99; letter-spacing: -.065em; font-weight: 620; }
+    h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; }
+    .hero-copy { max-width: 510px; color: var(--muted); font-size: 16px; line-height: 1.75; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 27px; }
+    .trust-row { display: flex; align-items: center; gap: 12px; margin-top: 32px; color: #64766f; font-size: 12px; }
+    .avatars { display: flex; }
+    .avatars span { display: grid; width: 31px; height: 31px; margin-left: -6px; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: var(--mint); font-size: 14px; }
+    .avatars span:first-child { margin-left: 0; }
+    .hero-visual { position: relative; min-height: 500px; overflow: hidden; border-radius: 34px; background: linear-gradient(145deg, #dce9df 0%, #c9ded0 48%, #aac7b5 100%); box-shadow: var(--shadow); }
+    .visual-circle { position: absolute; width: 340px; height: 340px; top: 44px; right: -32px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; }
+    .visual-circle:before, .visual-circle:after { position: absolute; content: ""; border: 1px solid rgba(255,255,255,.5); border-radius: 50%; }
+    .visual-circle:before { inset: 25px; }
+    .visual-circle:after { inset: 55px; }
+    .visual-glow { position: absolute; right: 5%; bottom: 4%; width: 65%; height: 48%; background: #f0d7c2; opacity: .6; filter: blur(75px); border-radius: 50%; }
+    .photo-placeholder { position: absolute; inset: 0; display: grid; place-items: center; }
+    .photo-frame { position: absolute; inset: 35px 34px 90px; overflow: hidden; border: 8px solid rgba(255,255,255,.65); border-radius: 180px 180px 30px 30px; background: linear-gradient(150deg, #86ad98, #d6e4d5 54%, #f1d9c5); }
+    .photo-frame:before { content: ""; position: absolute; width: 220px; height: 220px; top: 28px; left: 50%; border-radius: 50%; background: rgba(255,255,255,.45); transform: translateX(-50%); }
+    .doctor-shape { position: absolute; bottom: -8px; left: 50%; width: 220px; height: 260px; border-radius: 47% 47% 10% 10%; background: linear-gradient(90deg, #e8eee8 0 48%, #fff 48% 100%); box-shadow: 0 -14px 35px rgba(41,79,60,.12); transform: translateX(-50%); }
+    .doctor-shape:before { content: ""; position: absolute; width: 88px; height: 105px; left: 50%; top: -70px; border-radius: 44% 44% 48% 48%; background: #c58b70; transform: translateX(-50%); }
+    .doctor-shape:after { content: ""; position: absolute; top: -82px; left: 50%; width: 96px; height: 57px; border-radius: 50% 50% 18% 18%; background: #3d5149; transform: translateX(-50%) rotate(-4deg); }
+    .floating-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.8); border-radius: 18px; background: rgba(255,255,255,.88); box-shadow: 0 15px 35px rgba(31,69,51,.12); backdrop-filter: blur(15px); }
+    .floating-card.top { top: 68px; left: 18px; }
+    .floating-card.bottom { right: 17px; bottom: 28px; }
+    .float-icon { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 13px; background: var(--mint); color: var(--green); font-size: 18px; }
+    .floating-card small { display: block; color: #708078; font-size: 10px; }
+    .floating-card strong { display: block; margin-top: 3px; color: var(--ink); font-size: 12px; }
+    .section { padding: 78px 0; }
+    .section-heading { max-width: 640px; margin-bottom: 32px; }
+    .section-heading h2 { margin: 13px 0; font-size: clamp(32px, 4vw, 49px); line-height: 1.05; letter-spacing: -.05em; font-weight: 620; }
+    .section-heading p { color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .services { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .service { min-height: 200px; padding: 23px; border: 1px solid var(--line); border-radius: 22px; background: #fff; transition: .22s ease; }
+    .service:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(24,53,47,.08); }
+    .service-icon { display: grid; width: 45px; height: 45px; place-items: center; border-radius: 15px; background: var(--mint); color: var(--green); font-size: 20px; }
+    .service h3 { margin: 25px 0 8px; font-size: 17px; letter-spacing: -.02em; }
+    .service p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .template-hint { margin-top: 18px; color: #8a5d3f; font-size: 11px; }
+    .care-band { padding: 58px 0; background: #e9f0ea; }
+    .care-grid { display: grid; grid-template-columns: .88fr 1.12fr; gap: 58px; align-items: center; }
+    .care-grid h2 { margin: 13px 0 15px; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -.05em; }
+    .care-grid p { color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .care-points { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .care-point { display: flex; align-items: flex-start; gap: 12px; padding: 17px; border: 1px solid rgba(32,82,66,.12); border-radius: 17px; background: rgba(255,255,255,.6); }
+    .check { color: var(--green); font-weight: 800; }
+    .care-point strong { font-size: 13px; }
+    .care-point small { display: block; margin-top: 5px; color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .team { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .doctor-card { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: #fff; }
+    .doctor-art { display: grid; height: 180px; place-items: center; background: linear-gradient(140deg,#dce9df,#f1e4d9); font-size: 60px; }
+    .doctor-info { padding: 20px; }
+    .doctor-info h3 { margin-bottom: 5px; font-size: 16px; }
+    .doctor-info p { margin: 0; color: var(--muted); font-size: 12px; }
+    .visit { padding: 72px 0; }
+    .visit-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 38px; border-radius: 28px; background: var(--green-dark); color: white; }
+    .visit-panel h2 { margin: 12px 0; font-size: clamp(30px,4vw,46px); line-height: 1.05; letter-spacing: -.045em; }
+    .visit-panel p { max-width: 470px; margin-bottom: 0; color: rgba(255,255,255,.72); font-size: 13px; line-height: 1.7; }
+    .visit-details { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .visit-detail { padding: 17px; border: 1px solid rgba(255,255,255,.17); border-radius: 17px; background: rgba(255,255,255,.07); }
+    .visit-detail small { color: #c5dbcb; font-size: 10px; text-transform: uppercase; letter-spacing: .12em; }
+    .visit-detail strong { display: block; margin-top: 9px; font-size: 13px; }
+    .visit-note { grid-column: 1/-1; color: #d1e1d5; font-size: 10px; line-height: 1.5; }
+    footer { padding: 30px 0; border-top: 1px solid var(--line); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; color: var(--muted); font-size: 11px; }
+    .footer-inner p { margin: 0; }
+    .disclaimer { max-width: 660px; margin: 18px 0 0; color: #75817b; font-size: 10px; line-height: 1.6; }
+    @media (max-width: 850px) {
+      .hero-grid { grid-template-columns: 1fr 1fr; gap: 25px; }
+      .hero-visual { min-height: 420px; }
+      .nav-links { gap: 15px; }
+      .care-grid { gap: 28px; }
+    }
+    @media (max-width: 680px) {
+      .topline-inner, .nav-inner, .wrap { width: min(100% - 32px, 540px); }
+      .topline-inner { font-size: 10px; }
+      .topline-inner span:last-child { display: none; }
+      .nav-inner { min-height: 66px; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-links { position: absolute; display: none; top: 65px; left: 0; right: 0; padding: 15px 20px 20px; border-bottom: 1px solid var(--line); background: var(--paper); flex-direction: column; align-items: stretch; gap: 2px; }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; }
+      .nav-links .button { margin-top: 7px; }
+      .hero { padding: 46px 0 45px; }
+      .hero-grid, .care-grid, .visit-panel { grid-template-columns: 1fr; }
+      .hero-grid { gap: 30px; }
+      .hero-visual { min-height: 400px; }
+      .photo-frame { inset: 30px 25px 76px; }
+      .floating-card.top { top: 54px; left: 10px; }
+      .floating-card.bottom { right: 10px; bottom: 20px; }
+      .section { padding: 57px 0; }
+      .services, .team { grid-template-columns: 1fr 1fr; }
+      .care-points { grid-template-columns: 1fr; }
+      .visit-panel { padding: 25px; }
+      .visit-details { gap: 9px; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .services, .team { grid-template-columns: 1fr; }
+      .hero-visual { min-height: 360px; }
+      .doctor-art { height: 145px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="demo-note">Website starter template · replace sample content before publishing</div>
+  <div class="topline">
+    <div class="topline-inner">
+      <span>Clinic hours: [add days and hours]</span>
+      <span>For emergencies, contact your local emergency service</span>
+    </div>
+  </div>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Morrow Health home">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span>Morrow Health</span>
+      </a>
+      <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Care & services</a>
+        <a href="#team">Our clinicians</a>
+        <a href="#visit">Plan a visit</a>
+        <a class="button" href="#visit">Appointment details <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="eyebrow">A calmer way to find care</span>
+          <h1>Good care starts with <em>feeling heard.</em></h1>
+          <p class="hero-copy">A welcoming place for your health questions, routine visits, and next steps. Replace this introduction with a short, accurate description of your clinic or hospital.</p>
+          <div class="hero-actions">
+            <a class="button" href="#visit">Plan your visit <span aria-hidden="true">→</span></a>
+            <a class="button button-outline" href="#services">Explore services</a>
+          </div>
+          <div class="trust-row">
+            <div class="avatars" aria-hidden="true"><span>✚</span><span>♡</span><span>+</span></div>
+            <span>Clear information. Thoughtful care. One step at a time.</span>
+          </div>
+        </div>
+        <div class="hero-visual" aria-label="Illustration placeholder for a clinician">
+          <div class="visual-circle"></div><div class="visual-glow"></div>
+          <div class="photo-frame"><div class="doctor-shape"></div></div>
+          <div class="floating-card top"><span class="float-icon">♡</span><span><small>Care that starts with listening</small><strong>Here for your next step</strong></span></div>
+          <div class="floating-card bottom"><span class="float-icon">＋</span><span><small>Your first visit</small><strong>Know what to expect</strong></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Care at Morrow</span>
+          <h2>Support for every stage of your health.</h2>
+          <p>Use this section to describe the services your facility actually provides. Keep descriptions clear and check them with your clinical team.</p>
+        </div>
+        <div class="services">
+          <article class="service"><span class="service-icon">✚</span><h3>[Primary care]</h3><p>Add a brief description of this service and who it is for.</p></article>
+          <article class="service"><span class="service-icon">⌂</span><h3>[Children’s health]</h3><p>Add a brief description of this service and who it is for.</p></article>
+          <article class="service"><span class="service-icon">♡</span><h3>[Specialty care]</h3><p>Add a brief description of this service and who it is for.</p></article>
+          <article class="service"><span class="service-icon">⌕</span><h3>[Diagnostics]</h3><p>List tests or diagnostic services available at this location.</p></article>
+          <article class="service"><span class="service-icon">◷</span><h3>[Urgent appointments]</h3><p>Explain how patients should contact you for timely appointments.</p></article>
+          <article class="service"><span class="service-icon">＋</span><h3>[More services]</h3><p>Add another service, or remove this card if it does not apply.</p></article>
+        </div>
+        <p class="template-hint">Template note: replace every bracketed item with verified clinic information before publishing.</p>
+      </div>
+    </section>
+
+    <section class="care-band">
+      <div class="wrap care-grid">
+        <div>
+          <span class="eyebrow">Your visit, made clearer</span>
+          <h2>Know what to expect before you arrive.</h2>
+          <p>Share practical details that help people prepare. Keep instructions current, accessible, and reviewed by your clinic team.</p>
+          <a class="button" href="#visit">View visit information <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="care-points">
+          <div class="care-point"><span class="check">✓</span><span><strong>Bring the essentials</strong><small>Add your verified guidance about records or documents.</small></span></div>
+          <div class="care-point"><span class="check">✓</span><span><strong>Find the entrance</strong><small>Add accessibility, parking, and wayfinding details.</small></span></div>
+          <div class="care-point"><span class="check">✓</span><span><strong>Ask about costs</strong><small>Add information about accepted payment or coverage.</small></span></div>
+          <div class="care-point"><span class="check">✓</span><span><strong>Contact the right team</strong><small>Add the best number or link for appointment questions.</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="wrap">
+        <div class="section-heading">
+          <span class="eyebrow">Meet your care team</span>
+          <h2>People behind the care.</h2>
+          <p>Add clinician biographies, qualifications, and specialties only after the details have been confirmed by your clinic.</p>
+        </div>
+        <div class="team">
+          <article class="doctor-card"><div class="doctor-art" aria-hidden="true">🩺</div><div class="doctor-info"><h3>[Clinician name]</h3><p>[Role and verified qualification]</p></div></article>
+          <article class="doctor-card"><div class="doctor-art" aria-hidden="true">✚</div><div class="doctor-info"><h3>[Clinician name]</h3><p>[Role and verified qualification]</p></div></article>
+          <article class="doctor-card"><div class="doctor-art" aria-hidden="true">♡</div><div class="doctor-info"><h3>[Clinician name]</h3><p>[Role and verified qualification]</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="visit">
+      <div class="wrap">
+        <div class="visit-panel">
+          <div>
+            <span class="eyebrow" style="color:#c5dbcb">Plan a visit</span>
+            <h2>We’ll help you find the right next step.</h2>
+            <p>Replace these sample details with your clinic’s verified contact information and appointment process. This template does not collect or send patient information.</p>
+          </div>
+          <div class="visit-details">
+            <div class="visit-detail"><small>Location</small><strong>[Clinic address]</strong></div>
+            <div class="visit-detail"><small>Phone</small><strong>[Clinic phone number]</strong></div>
+            <div class="visit-detail"><small>Opening hours</small><strong>[Verified hours]</strong></div>
+            <div class="visit-detail"><small>Appointments</small><strong>[Add booking link]</strong></div>
+            <div class="visit-note">For a medical emergency, contact your local emergency service. This website is for general clinic information and is not a substitute for professional medical advice.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">✚</span><span>Morrow Health</span></a>
+        <p>© <span id="year"></span> [Clinic or hospital name].</p>
+        <p>[Privacy notice] · [Accessibility] · [Patient information]</p>
+      </div>
+      <p class="disclaimer">Replace the sample brand, service descriptions, clinician details, contact information, and policies before publishing. Have the final content reviewed by the clinic. Do not use this static template to collect patient health information.</p>
+    </div>
+  </footer>
+  <script>
+    const menu = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav-links");
+    menu.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      menu.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    });
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      nav.classList.remove("open");
+      menu.setAttribute("aria-expanded", "false");
+    }));
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
