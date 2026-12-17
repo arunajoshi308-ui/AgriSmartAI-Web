@@ -9,6 +9,7 @@ const tabs = [
   { href: "/chat", label: "Chat", icon: "💬" },
   { href: "/yield", label: "Yield", icon: "📊" },
   { href: "/history", label: "Lab", icon: "🔬" },
+  { href: "/business", label: "Business", icon: "🌿" },
 ];
 
 export default function Navbar() {
